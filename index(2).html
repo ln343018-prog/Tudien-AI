@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Từ điển thuật ngữ AI cho người mới</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: rgba(255,255,255,0.09);
+      --card-strong: rgba(255,255,255,0.14);
+      --text: #eef6ff;
+      --muted: #a8b8ce;
+      --primary: #6ee7f9;
+      --secondary: #a78bfa;
+      --accent: #34d399;
+      --border: rgba(255,255,255,0.16);
+      --shadow: 0 24px 80px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110,231,249,0.28), transparent 32rem),
+        radial-gradient(circle at 85% 10%, rgba(167,139,250,0.26), transparent 34rem),
+        linear-gradient(135deg, #07111f 0%, #111827 45%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 56px 20px 32px;
+      max-width: 1180px;
+      margin: auto;
+    }
+    .hero {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      border-radius: 32px;
+      padding: 44px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      opacity: 0.18;
+      filter: blur(2px);
+    }
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 1.02;
+      margin: 22px 0 18px;
+      letter-spacing: -0.06em;
+      max-width: 840px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary), var(--secondary), #f0abfc);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.7;
+      margin: 0 0 28px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat {
+      min-width: 150px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+    }
+    .stat b { display: block; font-size: 28px; color: white; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 20px 60px;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      margin: 8px 0 22px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 17px 18px;
+      background: rgba(8,15,28,0.78);
+      color: var(--text);
+      outline: none;
+      font-size: 16px;
+      backdrop-filter: blur(16px);
+    }
+    input::placeholder { color: #7f91aa; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: 650;
+    }
+    .chip.active, .chip:hover {
+      color: #06111f;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.055));
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+      transition: 0.24s ease;
+      min-height: 236px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(180deg, var(--card-strong), rgba(255,255,255,0.075));
+      border-color: rgba(110,231,249,0.42);
+    }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .term {
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+    .tag {
+      flex: none;
+      font-size: 12px;
+      color: #06111f;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .meaning {
+      color: #dce9f7;
+      line-height: 1.65;
+      margin: 0 0 16px;
+    }
+    .example {
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      margin-top: auto;
+    }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 42px;
+      border: 1px dashed var(--border);
+      border-radius: 24px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 20px 50px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr; position: static; }
+      .hero { padding: 30px; }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding-top: 24px; }
+      .hero { border-radius: 24px; }
+      .subtitle { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <section class="hero">
+      <div class="badge">✨ AI Glossary • Dành cho người mới</div>
+      <h1>Tra cứu <span class="gradient-text">50 thuật ngữ AI</span> thông dụng bằng ngôn ngữ dễ hiểu</h1>
+      <p class="subtitle">Website nhỏ gọn giúp người không chuyên công nghệ hiểu nhanh các khái niệm AI, Machine Learning, ChatGPT, dữ liệu và ứng dụng thực tế.</p>
+      <div class="stats">
+        <div class="stat"><b>50</b><span>Thuật ngữ phổ biến</span></div>
+        <div class="stat"><b>6</b><span>Nhóm chủ đề</span></div>
+        <div class="stat"><b>0</b><span>Cần cài đặt</span></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" placeholder="Tìm nhanh: ChatGPT, prompt, dữ liệu, học máy..." />
+      <select id="categorySelect">
+        <option value="all">Tất cả nhóm chủ đề</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <section class="grid" id="grid"></section>
+    <div class="empty" id="empty">Không tìm thấy thuật ngữ phù hợp. Hãy thử từ khóa khác.</div>
+  </main>
+
+  <footer>Thiết kế để học nhanh AI trong công việc, ngân hàng, kinh doanh và đời sống.</footer>
+
+  <script>
+    const terms = [
+      {term:'Artificial Intelligence - AI', cat:'Nền tảng', meaning:'Trí tuệ nhân tạo là công nghệ giúp máy tính làm những việc thường cần trí thông minh của con người như hiểu ngôn ngữ, nhận diện hình ảnh, phân tích dữ liệu và gợi ý quyết định.', example:'Ví dụ: chatbot trả lời khách hàng, hệ thống phát hiện gian lận giao dịch.'},
+      {term:'Machine Learning', cat:'Nền tảng', meaning:'Học máy là cách để máy tính học từ dữ liệu thay vì phải lập trình từng quy tắc một cách thủ công.', example:'Ví dụ: hệ thống học từ lịch sử giao dịch để dự đoán khách hàng có rủi ro cao.'},
+      {term:'Deep Learning', cat:'Nền tảng', meaning:'Học sâu là một nhánh của học máy, dùng nhiều lớp xử lý mô phỏng cách não người học mẫu dữ liệu phức tạp.', example:'Ví dụ: nhận diện khuôn mặt, dịch ngôn ngữ, hiểu giọng nói.'},
+      {term:'Neural Network', cat:'Nền tảng', meaning:'Mạng nơ-ron là mô hình gồm nhiều điểm xử lý kết nối với nhau, giúp máy tính nhận ra quy luật trong dữ liệu.', example:'Ví dụ: phân biệt ảnh mèo và chó sau khi học từ nhiều ảnh mẫu.'},
+      {term:'Algorithm', cat:'Nền tảng', meaning:'Thuật toán là tập hợp các bước hướng dẫn máy tính xử lý một việc cụ thể.', example:'Ví dụ: công thức xếp hạng kết quả tìm kiếm trên Google.'},
+      {term:'Model', cat:'Nền tảng', meaning:'Mô hình AI là kết quả sau khi máy tính học từ dữ liệu, dùng để dự đoán, phân loại hoặc tạo nội dung mới.', example:'Ví dụ: mô hình dự báo doanh thu tháng tới.'},
+      {term:'Training', cat:'Nền tảng', meaning:'Huấn luyện là quá trình cho AI học từ dữ liệu mẫu để cải thiện khả năng trả lời hoặc dự đoán.', example:'Ví dụ: cho AI học hàng triệu câu hỏi và câu trả lời.'},
+      {term:'Inference', cat:'Nền tảng', meaning:'Suy luận là lúc mô hình AI đã học xong và được dùng để đưa ra câu trả lời cho dữ liệu mới.', example:'Ví dụ: nhập câu hỏi vào ChatGPT và nhận câu trả lời.'},
+      {term:'Dataset', cat:'Dữ liệu', meaning:'Tập dữ liệu là bộ thông tin được dùng để huấn luyện hoặc kiểm tra AI.', example:'Ví dụ: danh sách giao dịch, hồ sơ khách hàng, hình ảnh sản phẩm.'},
+      {term:'Data Labeling', cat:'Dữ liệu', meaning:'Gán nhãn dữ liệu là việc đánh dấu ý nghĩa cho dữ liệu để AI học đúng.', example:'Ví dụ: đánh dấu email là spam hoặc không spam.'},
+      {term:'Big Data', cat:'Dữ liệu', meaning:'Dữ liệu lớn là lượng dữ liệu rất nhiều, đa dạng và phát sinh nhanh, cần công nghệ đặc biệt để xử lý.', example:'Ví dụ: dữ liệu giao dịch ngân hàng mỗi ngày.'},
+      {term:'Structured Data', cat:'Dữ liệu', meaning:'Dữ liệu có cấu trúc là dữ liệu được sắp xếp rõ trong bảng, cột, dòng.', example:'Ví dụ: file Excel danh sách khách hàng.'},
+      {term:'Unstructured Data', cat:'Dữ liệu', meaning:'Dữ liệu phi cấu trúc là dữ liệu không nằm gọn trong bảng biểu truyền thống.', example:'Ví dụ: email, hợp đồng PDF, ảnh, video, ghi âm.'},
+      {term:'Data Cleaning', cat:'Dữ liệu', meaning:'Làm sạch dữ liệu là xử lý lỗi, trùng lặp, thiếu thông tin trước khi đưa vào phân tích hoặc huấn luyện AI.', example:'Ví dụ: chuẩn hóa tên khách hàng viết hoa, viết tắt khác nhau.'},
+      {term:'Feature', cat:'Dữ liệu', meaning:'Đặc trưng là thông tin quan trọng trong dữ liệu mà AI dùng để học và dự đoán.', example:'Ví dụ: doanh thu, tuổi doanh nghiệp, lịch sử trả nợ.'},
+      {term:'Bias', cat:'Dữ liệu', meaning:'Thiên lệch xảy ra khi dữ liệu hoặc cách huấn luyện làm AI đưa ra kết quả không công bằng hoặc sai lệch.', example:'Ví dụ: AI đánh giá thấp một nhóm khách hàng vì dữ liệu quá khứ không cân bằng.'},
+      {term:'Generative AI', cat:'AI tạo sinh', meaning:'AI tạo sinh là loại AI có thể tạo nội dung mới như văn bản, ảnh, nhạc, video hoặc mã lập trình.', example:'Ví dụ: ChatGPT viết báo cáo, Midjourney tạo hình ảnh.'},
+      {term:'Large Language Model - LLM', cat:'AI tạo sinh', meaning:'Mô hình ngôn ngữ lớn là AI được huấn luyện trên lượng văn bản rất lớn để hiểu và tạo ngôn ngữ tự nhiên.', example:'Ví dụ: GPT, Claude, Gemini.'},
+      {term:'ChatGPT', cat:'AI tạo sinh', meaning:'ChatGPT là ứng dụng chatbot AI có thể trò chuyện, viết nội dung, phân tích, giải thích và hỗ trợ công việc.', example:'Ví dụ: nhờ ChatGPT soạn email, tóm tắt báo cáo, lập kế hoạch.'},
+      {term:'Prompt', cat:'AI tạo sinh', meaning:'Prompt là câu lệnh hoặc yêu cầu bạn nhập vào AI để nhận kết quả mong muốn.', example:'Ví dụ: “Hãy tóm tắt báo cáo này trong 5 gạch đầu dòng”.'},
+      {term:'Prompt Engineering', cat:'AI tạo sinh', meaning:'Kỹ thuật viết prompt là cách đặt câu lệnh rõ mục tiêu, bối cảnh và định dạng để AI trả lời tốt hơn.', example:'Ví dụ: yêu cầu AI đóng vai chuyên gia, nêu đầu ra dạng bảng.'},
+      {term:'Token', cat:'AI tạo sinh', meaning:'Token là đơn vị nhỏ của văn bản mà AI dùng để đọc và xử lý, có thể là từ, một phần của từ hoặc dấu câu.', example:'Ví dụ: văn bản càng dài thì càng tốn nhiều token.'},
+      {term:'Context Window', cat:'AI tạo sinh', meaning:'Cửa sổ ngữ cảnh là lượng thông tin AI có thể ghi nhớ và xử lý trong một lần trò chuyện.', example:'Ví dụ: khi tài liệu quá dài, AI có thể không xem hết nếu vượt giới hạn ngữ cảnh.'},
+      {term:'Hallucination', cat:'AI tạo sinh', meaning:'Ảo giác AI là khi AI trả lời nghe rất tự tin nhưng thông tin có thể sai hoặc bịa ra.', example:'Ví dụ: AI tự tạo số liệu hoặc nguồn trích dẫn không tồn tại.'},
+      {term:'RAG', cat:'AI tạo sinh', meaning:'RAG là cách cho AI tìm thông tin từ tài liệu hoặc cơ sở dữ liệu đáng tin cậy trước khi trả lời.', example:'Ví dụ: chatbot nội bộ tra cứu quy định ngân hàng rồi mới trả lời nhân viên.'},
+      {term:'Natural Language Processing - NLP', cat:'Ngôn ngữ & hình ảnh', meaning:'Xử lý ngôn ngữ tự nhiên giúp máy tính hiểu, phân tích và tạo ngôn ngữ con người.', example:'Ví dụ: dịch tự động, tóm tắt văn bản, phân tích cảm xúc khách hàng.'},
+      {term:'Computer Vision', cat:'Ngôn ngữ & hình ảnh', meaning:'Thị giác máy tính giúp AI hiểu hình ảnh và video.', example:'Ví dụ: nhận diện biển số xe, kiểm tra lỗi sản phẩm qua camera.'},
+      {term:'Speech Recognition', cat:'Ngôn ngữ & hình ảnh', meaning:'Nhận dạng giọng nói là công nghệ chuyển lời nói thành văn bản.', example:'Ví dụ: nhập văn bản bằng giọng nói trên điện thoại.'},
+      {term:'Text-to-Image', cat:'Ngôn ngữ & hình ảnh', meaning:'Chuyển văn bản thành hình ảnh là AI tạo ảnh dựa trên mô tả bằng chữ.', example:'Ví dụ: nhập “văn phòng tương lai phong cách xanh” để tạo ảnh minh họa.'},
+      {term:'Image Recognition', cat:'Ngôn ngữ & hình ảnh', meaning:'Nhận diện hình ảnh là việc AI xác định đối tượng, người, chữ hoặc đặc điểm trong ảnh.', example:'Ví dụ: hệ thống nhận diện CCCD khi mở tài khoản online.'},
+      {term:'OCR', cat:'Ngôn ngữ & hình ảnh', meaning:'OCR là công nghệ nhận dạng chữ trong hình ảnh hoặc tài liệu scan và chuyển thành văn bản.', example:'Ví dụ: trích xuất thông tin từ hóa đơn hoặc hợp đồng PDF.'},
+      {term:'Sentiment Analysis', cat:'Ngôn ngữ & hình ảnh', meaning:'Phân tích cảm xúc giúp AI đánh giá nội dung là tích cực, tiêu cực hay trung lập.', example:'Ví dụ: phân tích phản hồi của khách hàng về dịch vụ ngân hàng.'},
+      {term:'Classification', cat:'Ứng dụng', meaning:'Phân loại là việc AI xếp dữ liệu vào các nhóm đã định sẵn.', example:'Ví dụ: phân loại hồ sơ vay thành rủi ro thấp, trung bình, cao.'},
+      {term:'Prediction', cat:'Ứng dụng', meaning:'Dự đoán là việc AI ước lượng khả năng xảy ra trong tương lai dựa trên dữ liệu quá khứ.', example:'Ví dụ: dự đoán khách hàng có khả năng rời bỏ dịch vụ.'},
+      {term:'Recommendation System', cat:'Ứng dụng', meaning:'Hệ thống gợi ý đề xuất sản phẩm, nội dung hoặc hành động phù hợp với từng người.', example:'Ví dụ: Netflix gợi ý phim, ngân hàng gợi ý sản phẩm phù hợp khách hàng.'},
+      {term:'Fraud Detection', cat:'Ứng dụng', meaning:'Phát hiện gian lận là ứng dụng AI để nhận ra hành vi bất thường hoặc đáng ngờ.', example:'Ví dụ: cảnh báo giao dịch thẻ bất thường.'},
+      {term:'Chatbot', cat:'Ứng dụng', meaning:'Chatbot là chương trình trò chuyện tự động với người dùng qua văn bản hoặc giọng nói.', example:'Ví dụ: bot hỗ trợ khách hàng hỏi lãi suất, giờ làm việc, thủ tục.'},
+      {term:'Automation', cat:'Ứng dụng', meaning:'Tự động hóa là dùng công nghệ để thực hiện công việc lặp lại nhanh hơn và ít lỗi hơn.', example:'Ví dụ: tự động tạo báo cáo hàng ngày từ Excel.'},
+      {term:'AI Agent', cat:'Ứng dụng', meaning:'AI Agent là hệ thống AI có thể nhận mục tiêu, tự chia bước và dùng công cụ để hoàn thành nhiệm vụ.', example:'Ví dụ: agent tìm dữ liệu, phân tích và soạn báo cáo.'},
+      {term:'Copilot', cat:'Ứng dụng', meaning:'Copilot là trợ lý AI hỗ trợ người dùng làm việc trong phần mềm như soạn thảo, phân tích bảng tính hoặc viết mã.', example:'Ví dụ: Microsoft Copilot hỗ trợ trong Word, Excel, PowerPoint.'},
+      {term:'API', cat:'Công cụ & triển khai', meaning:'API là cổng kết nối để phần mềm này giao tiếp với phần mềm khác.', example:'Ví dụ: website gọi API AI để tạo câu trả lời tự động.'},
+      {term:'Cloud AI', cat:'Công cụ & triển khai', meaning:'AI trên đám mây là dịch vụ AI chạy trên hạ tầng internet của các nhà cung cấp lớn.', example:'Ví dụ: dùng Google Cloud, Azure hoặc AWS để xử lý AI.'},
+      {term:'Edge AI', cat:'Công cụ & triển khai', meaning:'Edge AI là AI chạy trực tiếp trên thiết bị gần người dùng thay vì gửi toàn bộ dữ liệu lên máy chủ.', example:'Ví dụ: camera an ninh nhận diện người ngay tại thiết bị.'},
+      {term:'Fine-tuning', cat:'Công cụ & triển khai', meaning:'Tinh chỉnh mô hình là huấn luyện thêm AI bằng dữ liệu riêng để phù hợp hơn với một lĩnh vực cụ thể.', example:'Ví dụ: tinh chỉnh AI để hiểu thuật ngữ ngân hàng.'},
+      {term:'Embedding', cat:'Công cụ & triển khai', meaning:'Embedding là cách biến văn bản, hình ảnh hoặc dữ liệu thành dãy số để AI so sánh mức độ giống nhau.', example:'Ví dụ: tìm đoạn hợp đồng có nội dung gần giống câu hỏi của người dùng.'},
+      {term:'Vector Database', cat:'Công cụ & triển khai', meaning:'Cơ sở dữ liệu vector lưu trữ embedding để tìm kiếm thông tin theo ý nghĩa, không chỉ theo từ khóa.', example:'Ví dụ: tìm tài liệu liên quan dù không trùng đúng từ khóa.'},
+      {term:'No-code AI', cat:'Công cụ & triển khai', meaning:'No-code AI là công cụ giúp người không biết lập trình vẫn tạo được ứng dụng hoặc quy trình AI.', example:'Ví dụ: tạo chatbot bằng kéo thả và nhập tài liệu.'},
+      {term:'Privacy', cat:'An toàn & quản trị', meaning:'Quyền riêng tư trong AI là việc bảo vệ dữ liệu cá nhân và thông tin nhạy cảm khi dùng công nghệ AI.', example:'Ví dụ: không đưa thông tin khách hàng bí mật lên công cụ công cộng.'},
+      {term:'Explainable AI - XAI', cat:'An toàn & quản trị', meaning:'AI có thể giải thích là AI cho biết vì sao nó đưa ra một kết quả hoặc khuyến nghị.', example:'Ví dụ: mô hình tín dụng giải thích yếu tố khiến khách hàng bị chấm điểm rủi ro cao.'},
+      {term:'AI Governance', cat:'An toàn & quản trị', meaning:'Quản trị AI là bộ quy tắc, quy trình và kiểm soát để dùng AI an toàn, đúng pháp lý và có trách nhiệm.', example:'Ví dụ: doanh nghiệp quy định dữ liệu nào được phép đưa vào AI.'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const select = document.getElementById('categorySelect');
+    const chips = document.getElementById('chips');
+    const empty = document.getElementById('empty');
+    const categories = ['all', ...new Set(terms.map(t => t.cat))];
+    let activeCat = 'all';
+
+    categories.forEach(cat => {
+      const option = document.createElement('option');
+      option.value = cat;
+      option.textContent = cat === 'all' ? 'Tất cả nhóm chủ đề' : cat;
+      select.appendChild(option);
+
+      const chip = document.createElement('button');
+      chip.className = 'chip' + (cat === 'all' ? ' active' : '');
+      chip.textContent = cat === 'all' ? 'Tất cả' : cat;
+      chip.onclick = () => {
+        activeCat = cat;
+        select.value = cat;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        render();
+      };
+      chips.appendChild(chip);
+    });
+
+    select.addEventListener('change', () => {
+      activeCat = select.value;
+      document.querySelectorAll('.chip').forEach((chip, index) => {
+        chip.classList.toggle('active', categories[index] === activeCat);
+      });
+      render();
+    });
+    search.addEventListener('input', render);
+
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function render() {
+      const keyword = normalize(search.value.trim());
+      const filtered = terms.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const haystack = normalize(`${item.term} ${item.cat} ${item.meaning} ${item.example}`);
+        return matchCat && haystack.includes(keyword);
+      });
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div>
+            <div class="topline">
+              <div class="term">${item.term}</div>
+              <div class="tag">${item.cat}</div>
+            </div>
+            <p class="meaning">${item.meaning}</p>
+          </div>
+          <div class="example"><strong>Ứng dụng dễ hiểu:</strong> ${item.example}</div>
+        </article>
+      `).join('');
+      empty.style.display = filtered.length ? 'none' : 'block';
+    }
+    render();
+  </script>
+</body>
+</html>
